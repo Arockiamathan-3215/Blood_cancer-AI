@@ -1,0 +1,43 @@
+# 📊 DATA CONFIG
+data:
+  path: ../data/blood_images
+  img_size: 224
+  classes:
+    - Benign
+    - Pre
+    - Pro
+    - Early
+
+# 🤖 MODEL CONFIG
+model:
+  xgb_model_path: models/xgb_model.joblib
+  cnn_models:
+    - EfficientNetB7
+    - ResNet152V2
+    - DenseNet201
+    - InceptionV3
+
+# ⚙️ TRAINING CONFIG
+training:
+  test_size: 0.25
+  val_size: 0.2
+  random_state: 42
+  batch_size: 32
+
+# 🚀 XGBOOST CONFIG
+xgboost:
+  n_estimators: 1600
+  learning_rate: 0.05
+  max_depth: 8
+  subsample: 0.8
+  colsample_bytree: 0.8
+
+# 📂 PATHS
+paths:
+  saved_features: ../saved_features/
+  temp_dir: temp/
+
+# 🌐 API CONFIG
+api:
+  host: 0.0.0.0
+  port: 8000
